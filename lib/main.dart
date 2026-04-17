@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'ui/login_screen.dart';
+import 'ui/home_screen.dart';
 
 void main() {
   runApp(const BancoBradescoApp());
@@ -10,9 +11,13 @@ class BancoBradescoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+      initialRoute: "login",
+      routes: {
+        "login": (context) => const LoginScreen(),
+        "home": (context) => const HomeScreen(),
+      },
     );
   }
 }
